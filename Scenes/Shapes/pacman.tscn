@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c3tvl51r1y4uf"]
+
+[ext_resource type="Script" uid="uid://h8hx14h8ycoa" path="res://Scripts/Shapes/SurfaceTool/pacman.gd" id="1_56ae3"]
+
+[node name="Pacman" type="Node3D" unique_id=1778665505]
+script = ExtResource("1_56ae3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1599031005]
