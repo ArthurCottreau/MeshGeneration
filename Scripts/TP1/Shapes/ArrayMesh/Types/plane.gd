@@ -3,7 +3,7 @@ extends MeshGenerator
 @export var rows: int = 1
 @export var columns: int = 2
 
-func _create_verticies() -> PackedVector3Array:
+func _create_verticies(_mesh_data: PackedStringArray = []) -> PackedVector3Array:
 	var vertices: PackedVector3Array
 	
 	for row in rows + 1:
@@ -16,7 +16,7 @@ func _create_verticies() -> PackedVector3Array:
 	
 	return vertices
 
-func _create_indices() -> PackedInt32Array:
+func _create_indices(_mesh_data: PackedStringArray = []) -> PackedInt32Array:
 	var indices: PackedInt32Array
 	
 	for row in rows:

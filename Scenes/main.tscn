@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://ynfipiocba08" path="res://Scripts/main.gd" id="1_jjgbg"]
 
+[sub_resource type="Environment" id="Environment_bo1nx"]
+background_mode = 2
+ambient_light_source = 2
+ambient_light_color = Color(0.09803922, 0.09803922, 0.09803922, 1)
+
 [node name="Main" type="Node3D" unique_id=1269310542]
 script = ExtResource("1_jjgbg")
 
@@ -9,60 +14,127 @@ script = ExtResource("1_jjgbg")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2930405)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1395683303]
-transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 0, 0, 0)
+transform = Transform3D(0.7706467, -0.45061272, 0.45061272, 0, 0.7071067, 0.7071067, -0.6372627, -0.5449295, 0.5449295, 0, 0, 0)
+shadow_enabled = true
 
 [node name="Pivot" type="Node3D" parent="." unique_id=1265154215]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=629385360]
 
-[node name="Model_Loaders" type="MarginContainer" parent="CanvasLayer" unique_id=2076653393]
+[node name="Export_Controls" type="MarginContainer" parent="CanvasLayer" unique_id=267464035]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+
+[node name="Button" type="Button" parent="CanvasLayer/Export_Controls" unique_id=1611503469]
+layout_mode = 2
+text = "Export"
+
+[node name="Model_Loaders" type="MarginContainer" parent="CanvasLayer" unique_id=660406182]
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -72.0
-offset_top = -85.5
-offset_bottom = 85.5
+offset_left = -190.0
+offset_top = -152.0
+offset_bottom = 152.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/margin_right = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Model_Loaders" unique_id=70062144]
+[node name="Tabs" type="TabContainer" parent="CanvasLayer/Model_Loaders" unique_id=671993521]
+layout_mode = 2
+current_tab = 0
+
+[node name="TP1" type="MarginContainer" parent="CanvasLayer/Model_Loaders/Tabs" unique_id=2076653393]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Model_Loaders/Tabs/TP1" unique_id=70062144]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="Label" type="Label" parent="CanvasLayer/Model_Loaders/VBoxContainer" unique_id=1979955397]
+[node name="Label" type="Label" parent="CanvasLayer/Model_Loaders/Tabs/TP1/VBoxContainer" unique_id=1979955397]
 layout_mode = 2
 text = "Models :"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="CanvasLayer/Model_Loaders/VBoxContainer" unique_id=955681835]
+[node name="Button" type="Button" parent="CanvasLayer/Model_Loaders/Tabs/TP1/VBoxContainer" unique_id=955681835]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Plane"
 
-[node name="Button2" type="Button" parent="CanvasLayer/Model_Loaders/VBoxContainer" unique_id=18179445]
+[node name="Button2" type="Button" parent="CanvasLayer/Model_Loaders/Tabs/TP1/VBoxContainer" unique_id=18179445]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Cylinder"
 
-[node name="Button3" type="Button" parent="CanvasLayer/Model_Loaders/VBoxContainer" unique_id=1819061993]
+[node name="Button3" type="Button" parent="CanvasLayer/Model_Loaders/Tabs/TP1/VBoxContainer" unique_id=1819061993]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Sphere"
 
-[node name="Button4" type="Button" parent="CanvasLayer/Model_Loaders/VBoxContainer" unique_id=1014323915]
+[node name="Button4" type="Button" parent="CanvasLayer/Model_Loaders/Tabs/TP1/VBoxContainer" unique_id=1014323915]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Cone"
 
-[node name="Button5" type="Button" parent="CanvasLayer/Model_Loaders/VBoxContainer" unique_id=1241779755]
+[node name="Button5" type="Button" parent="CanvasLayer/Model_Loaders/Tabs/TP1/VBoxContainer" unique_id=1241779755]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Pacman"
+
+[node name="TP2" type="MarginContainer" parent="CanvasLayer/Model_Loaders/Tabs" unique_id=2137658385]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Model_Loaders/Tabs/TP2" unique_id=621556022]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="CanvasLayer/Model_Loaders/Tabs/TP2/VBoxContainer" unique_id=656129226]
+layout_mode = 2
+text = "Models :"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/Model_Loaders/Tabs/TP2/VBoxContainer" unique_id=1391249566]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Plane"
+
+[node name="Button2" type="Button" parent="CanvasLayer/Model_Loaders/Tabs/TP2/VBoxContainer" unique_id=262825484]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Cube"
+
+[node name="Button3" type="Button" parent="CanvasLayer/Model_Loaders/Tabs/TP2/VBoxContainer" unique_id=247831932]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Bunny"
+
+[node name="Button4" type="Button" parent="CanvasLayer/Model_Loaders/Tabs/TP2/VBoxContainer" unique_id=89599008]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Buddha"
 
 [node name="Viewport_Modes" type="MarginContainer" parent="CanvasLayer" unique_id=685385514]
 anchors_preset = 2
@@ -93,7 +165,7 @@ custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Wirefrane"
 
-[node name="Speed_Modifier" type="MarginContainer" parent="CanvasLayer" unique_id=285562636]
+[node name="Speed_Control" type="MarginContainer" parent="CanvasLayer" unique_id=285562636]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -106,15 +178,15 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/margin_bottom = 20
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Speed_Modifier" unique_id=1669920107]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Speed_Control" unique_id=1669920107]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Speed_Modifier/HBoxContainer" unique_id=133512412]
+[node name="Label" type="Label" parent="CanvasLayer/Speed_Control/HBoxContainer" unique_id=133512412]
 layout_mode = 2
 text = "X :"
 
-[node name="OptionButton" type="OptionButton" parent="CanvasLayer/Speed_Modifier/HBoxContainer" unique_id=2040113746]
+[node name="OptionButton" type="OptionButton" parent="CanvasLayer/Speed_Control/HBoxContainer" unique_id=2040113746]
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 alignment = 1
@@ -131,15 +203,15 @@ popup/item_3/id = 3
 popup/item_4/text = "1"
 popup/item_4/id = 4
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Speed_Modifier/HBoxContainer" unique_id=2055530459]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Speed_Control/HBoxContainer" unique_id=2055530459]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 
-[node name="Label2" type="Label" parent="CanvasLayer/Speed_Modifier/HBoxContainer" unique_id=1341886329]
+[node name="Label2" type="Label" parent="CanvasLayer/Speed_Control/HBoxContainer" unique_id=1341886329]
 layout_mode = 2
 text = "Y :"
 
-[node name="OptionButton2" type="OptionButton" parent="CanvasLayer/Speed_Modifier/HBoxContainer" unique_id=942399519]
+[node name="OptionButton2" type="OptionButton" parent="CanvasLayer/Speed_Control/HBoxContainer" unique_id=942399519]
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 alignment = 1
@@ -156,12 +228,49 @@ popup/item_3/id = 3
 popup/item_4/text = "1"
 popup/item_4/id = 4
 
-[connection signal="pressed" from="CanvasLayer/Model_Loaders/VBoxContainer/Button" to="." method="load_model" binds= [1]]
-[connection signal="pressed" from="CanvasLayer/Model_Loaders/VBoxContainer/Button2" to="." method="load_model" binds= [2]]
-[connection signal="pressed" from="CanvasLayer/Model_Loaders/VBoxContainer/Button3" to="." method="load_model" binds= [3]]
-[connection signal="pressed" from="CanvasLayer/Model_Loaders/VBoxContainer/Button4" to="." method="load_model" binds= [4]]
-[connection signal="pressed" from="CanvasLayer/Model_Loaders/VBoxContainer/Button5" to="." method="load_model" binds= [5]]
+[node name="Zoom_Control" type="MarginContainer" parent="CanvasLayer" unique_id=1073162022]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="VBoxContainer" parent="CanvasLayer/Zoom_Control" unique_id=1159604181]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Zoom_Control/HBoxContainer" unique_id=1159323431]
+layout_mode = 2
+text = "Zoom :"
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/Zoom_Control/HBoxContainer" unique_id=475916459]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+min_value = 0.5
+max_value = 2.0
+step = 0.1
+value = 1.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1284158253]
+environment = SubResource("Environment_bo1nx")
+
+[connection signal="pressed" from="CanvasLayer/Export_Controls/Button" to="." method="export_model"]
+[connection signal="pressed" from="CanvasLayer/Model_Loaders/Tabs/TP1/VBoxContainer/Button" to="." method="load_model" binds= [1]]
+[connection signal="pressed" from="CanvasLayer/Model_Loaders/Tabs/TP1/VBoxContainer/Button2" to="." method="load_model" binds= [2]]
+[connection signal="pressed" from="CanvasLayer/Model_Loaders/Tabs/TP1/VBoxContainer/Button3" to="." method="load_model" binds= [3]]
+[connection signal="pressed" from="CanvasLayer/Model_Loaders/Tabs/TP1/VBoxContainer/Button4" to="." method="load_model" binds= [4]]
+[connection signal="pressed" from="CanvasLayer/Model_Loaders/Tabs/TP1/VBoxContainer/Button5" to="." method="load_model" binds= [5]]
+[connection signal="pressed" from="CanvasLayer/Model_Loaders/Tabs/TP2/VBoxContainer/Button" to="." method="load_model" binds= [6]]
+[connection signal="pressed" from="CanvasLayer/Model_Loaders/Tabs/TP2/VBoxContainer/Button2" to="." method="load_model" binds= [7]]
+[connection signal="pressed" from="CanvasLayer/Model_Loaders/Tabs/TP2/VBoxContainer/Button3" to="." method="load_model" binds= [8]]
+[connection signal="pressed" from="CanvasLayer/Model_Loaders/Tabs/TP2/VBoxContainer/Button4" to="." method="load_model" binds= [9]]
 [connection signal="pressed" from="CanvasLayer/Viewport_Modes/VBoxContainer/Button" to="." method="set_viewport_draw" binds= [0]]
 [connection signal="pressed" from="CanvasLayer/Viewport_Modes/VBoxContainer/Button2" to="." method="set_viewport_draw" binds= [4]]
-[connection signal="item_selected" from="CanvasLayer/Speed_Modifier/HBoxContainer/OptionButton" to="." method="change_x_speed"]
-[connection signal="item_selected" from="CanvasLayer/Speed_Modifier/HBoxContainer/OptionButton2" to="." method="change_y_speed"]
+[connection signal="item_selected" from="CanvasLayer/Speed_Control/HBoxContainer/OptionButton" to="." method="change_x_speed"]
+[connection signal="item_selected" from="CanvasLayer/Speed_Control/HBoxContainer/OptionButton2" to="." method="change_y_speed"]
+[connection signal="value_changed" from="CanvasLayer/Zoom_Control/HBoxContainer/HSlider" to="." method="change_zoom"]

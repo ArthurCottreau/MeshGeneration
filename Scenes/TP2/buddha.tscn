@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b1d1u3illn76o"]
+
+[ext_resource type="Script" uid="uid://bihxmpdur80je" path="res://Scripts/TP2/OffModel/Types/mesh.gd" id="1_7hb3k"]
+[ext_resource type="Material" uid="uid://bjxpayrwrhqn5" path="res://Resources/Materials/standard_material.tres" id="2_t31ks"]
+
+[node name="Buddha" type="Node3D" unique_id=1778665505]
+script = ExtResource("1_7hb3k")
+file_path = "res://Assets/TP2/buddha.off"
+material = ExtResource("2_t31ks")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1599031005]

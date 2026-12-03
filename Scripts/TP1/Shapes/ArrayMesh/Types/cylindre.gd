@@ -4,7 +4,7 @@ extends MeshGenerator
 @export var height: float = 1.25
 @export var meridiens: int = 15
 
-func _create_verticies() -> PackedVector3Array:
+func _create_verticies(_mesh_data: PackedStringArray = []) -> PackedVector3Array:
 	var vertices: PackedVector3Array
 	
 	var top_center: Vector3 = Vector3(0, height / 2, 0)
@@ -20,7 +20,7 @@ func _create_verticies() -> PackedVector3Array:
 	
 	return vertices
 
-func _create_indices() -> PackedInt32Array:
+func _create_indices(_mesh_data: PackedStringArray = []) -> PackedInt32Array:
 	var indices: PackedInt32Array
 	
 	var top_center: int = meridiens * 2

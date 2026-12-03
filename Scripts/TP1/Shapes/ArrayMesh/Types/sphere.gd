@@ -4,7 +4,7 @@ extends MeshGenerator
 @export var parralele: int = 15
 @export var meridiens: int = 15
 
-func _create_verticies() -> PackedVector3Array:
+func _create_verticies(_mesh_data: PackedStringArray = []) -> PackedVector3Array:
 	var vertices: PackedVector3Array
 	
 	vertices.append(_get_sphere_point(0.0, 0.0)) # Top center
@@ -20,7 +20,7 @@ func _create_verticies() -> PackedVector3Array:
 	
 	return vertices
 
-func _create_indices() -> PackedInt32Array:
+func _create_indices(_mesh_data: PackedStringArray = []) -> PackedInt32Array:
 	var indices: PackedInt32Array
 	
 	for p in parralele:

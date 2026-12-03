@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://k37l58eripe1"]
+
+[ext_resource type="Script" uid="uid://cghgwnn30fw33" path="res://Scripts/TP1/Shapes/ArrayMesh/Types/plane.gd" id="1_ja7xl"]
+[ext_resource type="Material" uid="uid://bjxpayrwrhqn5" path="res://Resources/Materials/standard_material.tres" id="2_2c6p1"]
+
+[node name="Plane" type="Node3D" unique_id=1778665505]
+script = ExtResource("1_ja7xl")
+material = ExtResource("2_2c6p1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1599031005]

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://beiloembp4lmj"]
+
+[ext_resource type="Script" uid="uid://bkgl2hr7om3g" path="res://Scripts/TP1/Shapes/ArrayMesh/Types/cone.gd" id="1_x6s21"]
+[ext_resource type="Material" uid="uid://bjxpayrwrhqn5" path="res://Resources/Materials/standard_material.tres" id="2_mjvve"]
+
+[node name="Cone" type="Node3D" unique_id=1778665505]
+script = ExtResource("1_x6s21")
+material = ExtResource("2_mjvve")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1599031005]

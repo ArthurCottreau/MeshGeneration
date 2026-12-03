@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bblnl5txk6fu1"]
+
+[ext_resource type="Script" uid="uid://bihxmpdur80je" path="res://Scripts/TP2/OffModel/Types/mesh.gd" id="1_qgfuk"]
+[ext_resource type="Material" uid="uid://bjxpayrwrhqn5" path="res://Resources/Materials/standard_material.tres" id="2_43mbi"]
+
+[node name="Cube" type="Node3D" unique_id=1778665505]
+script = ExtResource("1_qgfuk")
+file_path = "res://Assets/TP2/cube.off"
+material = ExtResource("2_43mbi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1599031005]

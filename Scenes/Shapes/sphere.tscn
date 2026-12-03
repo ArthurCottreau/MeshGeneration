@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://b1kns5hy6mwjb"]
-
-[ext_resource type="Script" uid="uid://cbhdok0mi8xb0" path="res://Scripts/Shapes/ArrayMesh/Types/sphere.gd" id="1_4hlpf"]
-
-[node name="Sphere" type="Node3D" unique_id=1778665505]
-script = ExtResource("1_4hlpf")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1599031005]
