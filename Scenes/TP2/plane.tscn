@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://tmwwd8axngyg"]
 
-[ext_resource type="Script" uid="uid://bihxmpdur80je" path="res://Scripts/TP2/OffModel/Types/mesh.gd" id="1_hivbf"]
-[ext_resource type="Material" uid="uid://bjxpayrwrhqn5" path="res://Resources/Materials/standard_material.tres" id="2_r56ud"]
+[ext_resource type="Script" uid="uid://bihxmpdur80je" path="res://Scripts/TP2/OffModel/Types/mesh.gd" id="1_gtoil"]
+[ext_resource type="Material" uid="uid://bjxpayrwrhqn5" path="res://Resources/Materials/standard_material.tres" id="2_7p6di"]
 
 [node name="Plane" type="Node3D" unique_id=1778665505]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-script = ExtResource("1_hivbf")
+script = ExtResource("1_gtoil")
 file_path = "res://Assets/TP2/plane.off"
-material = ExtResource("2_r56ud")
+material = ExtResource("2_7p6di")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1599031005]

@@ -22,6 +22,7 @@ shadow_enabled = true
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=629385360]
 
 [node name="Export_Controls" type="MarginContainer" parent="CanvasLayer" unique_id=267464035]
+visible = false
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -31,7 +32,17 @@ grow_horizontal = 0
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 
-[node name="Button" type="Button" parent="CanvasLayer/Export_Controls" unique_id=1611503469]
+[node name="VBoxContainer" type="HBoxContainer" parent="CanvasLayer/Export_Controls" unique_id=1490009128]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DButton" type="Button" parent="CanvasLayer/Export_Controls/VBoxContainer" unique_id=1135091053]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "Damage"
+
+[node name="EButton" type="Button" parent="CanvasLayer/Export_Controls/VBoxContainer" unique_id=1611503469]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 text = "Export"
 
@@ -259,7 +270,11 @@ value = 1.0
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1284158253]
 environment = SubResource("Environment_bo1nx")
 
-[connection signal="pressed" from="CanvasLayer/Export_Controls/Button" to="." method="export_model"]
+[connection signal="TP2_tab_entered" from="." to="CanvasLayer/Export_Controls" method="set_visible" binds= [true]]
+[connection signal="TP2_tab_exited" from="." to="CanvasLayer/Export_Controls" method="set_visible" binds= [false]]
+[connection signal="pressed" from="CanvasLayer/Export_Controls/VBoxContainer/DButton" to="." method="damage_model"]
+[connection signal="pressed" from="CanvasLayer/Export_Controls/VBoxContainer/EButton" to="." method="export_model"]
+[connection signal="tab_changed" from="CanvasLayer/Model_Loaders/Tabs" to="." method="tab_changed"]
 [connection signal="pressed" from="CanvasLayer/Model_Loaders/Tabs/TP1/VBoxContainer/Button" to="." method="load_model" binds= [1]]
 [connection signal="pressed" from="CanvasLayer/Model_Loaders/Tabs/TP1/VBoxContainer/Button2" to="." method="load_model" binds= [2]]
 [connection signal="pressed" from="CanvasLayer/Model_Loaders/Tabs/TP1/VBoxContainer/Button3" to="." method="load_model" binds= [3]]

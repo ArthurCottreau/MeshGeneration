@@ -1,5 +1,8 @@
 extends Node3D
 
+signal TP2_tab_entered
+signal TP2_tab_exited
+
 const EXPORT_PATH: String = "res://output.off"
 
 var model_list: Dictionary[int,String] = {
@@ -37,13 +40,24 @@ func export_model() -> void:
 	
 	var model: Node3D
 	model = existing_models.back()
-	if model is not MeshGenerator: return
+	if model is not MeshOff: return
 	model = existing_models.back()
 	
 	var verticies: PackedVector3Array = model.f_verticies
 	var indices: PackedInt32Array = model.f_indices
 	
 	SaveOffFile.export_off_file(EXPORT_PATH, verticies, indices)
+
+func damage_model() -> void:
+	var existing_models: Array[Node] = pivot.get_children()
+	if not existing_models: return
+	
+	var model: Node3D
+	model = existing_models.back()
+	if model is not MeshOff: return
+	model = existing_models.back()
+	
+	model.damage_mesh()
 
 func set_viewport_draw(mode: int) -> void:
 	var viewport: Viewport = get_viewport()
@@ -57,3 +71,9 @@ func change_y_speed(arg: int) -> void:
 
 func change_zoom(arg: float) -> void:
 	pivot.scale = Vector3(arg, arg, arg)
+
+func tab_changed(tab: int) -> void:
+	if tab == 1:
+		TP2_tab_entered.emit()
+	else:
+		TP2_tab_exited.emit()

@@ -14,7 +14,7 @@ func _ready() -> void:
 func _configure_mesh() -> void:
 	mesh_inst.mesh = _generate_mesh()
 
-func _generate_mesh() -> ArrayMesh:
+func _generate_mesh(_vertices: PackedVector3Array = [], _indices: PackedInt32Array = []) -> ArrayMesh:
 	var mesh_data: Array[Variant]
 	mesh_data.resize(Mesh.ARRAY_MAX)
 	
